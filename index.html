@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Câu hỏi về Totto-chan bên cửa sổ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&subset=vietnamese&display=swap">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#1d2b2a;--mute:#5d6d6b;--line:#cfdad7;--acc:#2f6f6a;--accbg:#dcece9;--ok:#2d7a3f;--okbg:#dff1e2;--bad:#b3392f;--badbg:#f7e2df;--star:#b8860b;--starbg:#fbf1d3;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a19;--card:#1b2625;--ink:#e6efed;--mute:#9bb0ad;--line:#33443f;--acc:#6fc0b8;--accbg:#203836;--ok:#7fd093;--okbg:#1d3524;--bad:#f09186;--badbg:#3b2220;--star:#f0c75e;--starbg:#3a3118;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a19;--card:#1b2625;--ink:#e6efed;--mute:#9bb0ad;--line:#33443f;--acc:#6fc0b8;--accbg:#203836;--ok:#7fd093;--okbg:#1d3524;--bad:#f09186;--badbg:#3b2220;--star:#f0c75e;--starbg:#3a3118;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Serif","Times New Roman",Times,serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 22px;font-size:.95rem}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card.special{border:2px solid var(--star);background:var(--starbg)}
+.tag{display:inline-block;font:600 .85rem system-ui,sans-serif;color:var(--star);margin-bottom:6px}
+.q{font-size:1.2rem;font-weight:700;margin:0 0 14px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:11px 14px;margin-bottom:9px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--accbg);font-size:.97rem}
+.fb b{display:block;margin-bottom:2px}
+.btn{font:600 1rem system-ui,sans-serif;background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:11px 20px;margin-top:16px;cursor:pointer}
+.score{font-size:2.4rem;font-weight:700;margin:6px 0}
+.hint{font:.9rem system-ui,sans-serif;color:var(--mute);background:none;border:0;padding:0;margin:-4px 0 12px;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Totto-chan bên cửa sổ</h1>
+<p class="sub">5 câu hỏi về đoạn trước khi Totto-chan nhìn thấy cổng trường Tomoe, trong đó có 1 câu đặc biệt.</p>
+<div class="bar"><i id="bar"></i></div>
+<div id="app"></div>
+</main>
+<script>
+var Q=[
+{q:"Totto-chan bị đuổi khỏi trường cũ khi đang học lớp mấy?",o:["Mẫu giáo","Lớp 1","Lớp 3","Lớp 5"],a:1,h:"Em còn rất nhỏ, mới bắt đầu đi học.",e:"Totto-chan mới học lớp 1 được một thời gian ngắn thì bị cô giáo đề nghị chuyển trường vì tính cách hiếu động của mình."},
+{q:"Hành động nào của Totto-chan khiến cô giáo ở trường cũ phiền lòng?",o:["Ngủ gật trong giờ học","Mở nắp bàn ra đóng vào liên tục và gọi nghệ sĩ rong ngoài cửa sổ","Không chịu mang sách đến lớp","Trốn học đi chơi"],a:1,h:"Liên quan đến chiếc bàn học và cửa sổ lớp.",e:"Em mở đóng nắp bàn không ngừng và gọi những người nghệ sĩ rong đi ngang qua cửa sổ, khiến lớp học bị xáo trộn."},
+{q:"Mẹ đã nói với Totto-chan thế nào về việc chuyển trường?",o:["Nói thẳng là em bị đuổi học","Hỏi em có muốn đến một ngôi trường mới tốt hơn, không nói lý do thật","Mắng em vì làm phiền cô giáo","Không nói gì cả"],a:1,h:"Mẹ muốn bảo vệ tâm hồn trong sáng của con.",e:"Mẹ tinh tế không nói ra lý do thật, nhờ vậy Totto-chan không thấy mình là đứa trẻ hư mà háo hức đến trường mới."},
+{q:"Totto-chan cùng mẹ đến trường mới bằng phương tiện nào?",o:["Xe buýt","Xe đạp","Tàu điện","Đi bộ"],a:3,h:"Chỉ cần đôi chân và con đường đất.",e:"Trong video, hai mẹ con đi bộ trên con đường làng để đến trường Tomoe."},
+{q:"Trong khung hình bạn gửi từ video, cô bé đứng giữa con đường đất mặc váy màu gì và cài gì trên tóc?",o:["Váy vàng, cài nơ đỏ","Váy xanh, cài hoa trắng","Váy đỏ, cài hoa xanh","Váy trắng, không cài gì"],a:2,s:1,h:"Hãy nhớ lại màu nổi bật nhất giữa nền cây xanh và đường đất.",e:"Cô bé mặc chiếc váy đỏ nổi bật và cài một bông hoa màu xanh trên tóc, đứng giữa con đường đất có những bụi cẩm tú cầu bên đường."}
+];
+var i=0,score=0,app=document.getElementById("app"),bar=document.getElementById("bar");
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n}
+function show(){
+  app.innerHTML="";bar.style.width=(i/Q.length*100)+"%";
+  var d=Q[i],card=el("div","card"+(d.s?" special":""));
+  if(d.s)card.appendChild(el("div","tag","⭐ Câu đặc biệt"));
+  card.appendChild(el("p","q",(i+1)+". "+d.q));
+  var hb=el("button","hint","Xem gợi ý");hb.onclick=function(){hb.textContent="Gợi ý: "+d.h;hb.disabled=true};
+  card.appendChild(hb);
+  var btns=[];
+  d.o.forEach(function(t,k){
+    var b=el("button","opt",t);btns.push(b);
+    b.onclick=function(){
+      btns.forEach(function(x,j){x.disabled=true;if(j===d.a)x.classList.add("ok")});
+      var right=k===d.a;if(right)score++;else b.classList.add("bad");
+      var f=el("div","fb");f.appendChild(el("b","",right?"Đúng rồi!":"Chưa đúng."));f.appendChild(document.createTextNode(d.e));
+      card.appendChild(f);
+      var n=el("button","btn",i<Q.length-1?"Câu tiếp theo":"Xem kết quả");
+      n.onclick=function(){i++;i<Q.length?show():end()};
+      card.appendChild(n);n.focus();
+    };
+    card.appendChild(b);
+  });
+  app.appendChild(card);
+}
+function end(){
+  bar.style.width="100%";app.innerHTML="";
+  var c=el("div","card");
+  c.appendChild(el("p","q","Kết quả của bạn"));
+  c.appendChild(el("div","score",score+" / "+Q.length));
+  c.appendChild(el("p","",score===Q.length?"Tuyệt vời! Bạn nhớ rất rõ cuốn sách.":score>=3?"Khá lắm! Bạn nắm khá chắc nội dung cuốn sách.":"Hãy đọc lại Totto-chan bên cửa sổ rồi thử lại nhé."));
+  var b=el("button","btn","Làm lại");b.onclick=function(){i=0;score=0;show()};
+  c.appendChild(b);app.appendChild(c);
+}
+show();
+</script>
+</body>
+</html>
